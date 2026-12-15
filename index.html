@@ -1,381 +1,66 @@
-Created At: 2026-12-12T19:59:37+09:00
-Completed At: 2026-12-12T20:02:11+09:00
-Command exited with code 0.
-
-Command output:
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>박지승 | 게임 클라이언트 프로그래머 포트폴리오</title>
-        <!-- FontAwesome -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <!-- Self-contained Cross-Browser Styles (No external Tailwind JS CDN required!) -->
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            cyan: '#00f2fe',
+                            blue: '#4facfe',
+                            dark: '#0f172a',
+                            darker: '#020617'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        /* Preflight Reset */
-        *, ::before, ::after {
-            box-sizing: border-box;
-            border-width: 0;
-            border-style: solid;
-            border-color: #374151;
-        }
         html {
-            line-height: 1.5;
-            -webkit-text-size-adjust: 100%;
             scroll-behavior: smooth;
-            overflow-x: hidden;
         }
-        body {
-            margin: 0;
-            line-height: inherit;
-        }
-        h1, h2, h3, h4, h5, h6 {
-            font-size: inherit;
-            font-weight: inherit;
-            margin: 0;
-        }
-        p, blockquote, pre, ul, ol {
-            margin: 0;
-        }
-        ul, ol {
-            list-style: none;
-            padding: 0;
-        }
-        a {
-            color: inherit;
-            text-decoration: inherit;
-        }
-        button {
-            font-family: inherit;
-            font-size: 100%;
-            font-weight: inherit;
-            line-height: inherit;
-            color: inherit;
-            margin: 0;
-            padding: 0;
-            background-color: transparent;
-            background-image: none;
-            cursor: pointer;
-        }
-        img, video, svg {
-            display: block;
-            max-width: 100%;
-        }
-        strong {
-            font-weight: 700;
-        }
-        code, pre {
-            font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        }
-
         /* Custom Scrollbar for code blocks */
-        pre::-webkit-scrollbar, .code-panel::-webkit-scrollbar {
+        pre::-webkit-scrollbar {
             height: 8px;
             width: 8px;
         }
-        pre::-webkit-scrollbar-track, .code-panel::-webkit-scrollbar-track {
+        pre::-webkit-scrollbar-track {
             background: #1e293b;
             border-radius: 4px;
         }
-        pre::-webkit-scrollbar-thumb, .code-panel::-webkit-scrollbar-thumb {
+        pre::-webkit-scrollbar-thumb {
             background: #475569;
             border-radius: 4px;
         }
-
-        /* Slider transitions & Safari/Cross-browser fix */
+        
+        /* Slider transitions */
         .slide-container {
             transition: transform 0.5s ease-in-out;
-            position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
         }
-        .slide-container > div {
-            min-width: 100%;
-            width: 100%;
-            height: 100%;
-        }
-
-        /* Code Syntax Highlighting */
+        
+        /* Code Syntax Highlighting Simulation */
         .c-keyword { color: #569cd6; }
         .c-type { color: #4ec9b0; }
         .c-string { color: #ce9178; }
         .c-comment { color: #6a9955; }
         .c-method { color: #dcdcaa; }
         .c-number { color: #b5cea8; }
-        .code-panel { overflow: auto; }
-
-        /* Fonts */
-        .font-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
-        .font-mono { font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-
-        /* Position & Z-index */
-        .fixed { position: fixed; }
-        .absolute { position: absolute; }
-        .relative { position: relative; }
-        .top-0 { top: 0; }
-        .top-4 { top: 1rem; }
-        .top-1\/2 { top: 50%; }
-        .bottom-4 { bottom: 1rem; }
-        .left-4 { left: 1rem; }
-        .left-1\/2 { left: 50%; }
-        .right-4 { right: 1rem; }
-        .z-10 { z-index: 10; }
-        .z-50 { z-index: 50; }
-        .-translate-x-1\/2 { transform: translateX(-50%); }
-        .-translate-y-1\/2 { transform: translateY(-50%); }
-
-        /* Display & Layout */
-        .block { display: block; }
-        .flex { display: flex; }
-        .inline-flex { display: inline-flex; }
-        .grid { display: grid; }
-        .hidden { display: none; }
-        .flex-col { flex-direction: column; }
-        .flex-wrap { flex-wrap: wrap; }
-        .flex-shrink-0 { flex-shrink: 0; }
-        .items-center { align-items: center; }
-        .justify-center { justify-content: center; }
-        .justify-between { justify-content: space-between; }
-        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-
-        /* Gaps & Spacing */
-        .gap-1\.5 { gap: 0.375rem; }
-        .gap-2 { gap: 0.5rem; }
-        .gap-3 { gap: 0.75rem; }
-        .gap-4 { gap: 1rem; }
-        .gap-6 { gap: 1.5rem; }
-        .gap-8 { gap: 2rem; }
-        .space-x-8 > :not([hidden]) ~ :not([hidden]) { margin-left: 2rem; }
-        .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
-        .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
-        .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
-        .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
-        .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
-
-        /* Sizing */
-        .w-3 { width: 0.75rem; }
-        .h-3 { height: 0.75rem; }
-        .w-12 { width: 3rem; }
-        .h-12 { height: 3rem; }
-        .h-16 { height: 4rem; }
-        .w-full { width: 100%; }
-        .h-full { height: 100%; }
-        .max-w-xl { max-width: 36rem; }
-        .max-w-2xl { max-width: 42rem; }
-        .max-w-5xl { max-width: 64rem; }
-        .max-w-7xl { max-width: 80rem; }
-        .max-h-\[520px\] { max-height: 520px; }
-        .aspect-video { aspect-ratio: 16 / 9; }
-
-        /* Margins & Padding */
-        .mx-auto { margin-left: auto; margin-right: auto; }
-        .mt-1 { margin-top: 0.25rem; }
-        .mt-2 { margin-top: 0.5rem; }
-        .mt-4 { margin-top: 1rem; }
-        .mr-1 { margin-right: 0.25rem; }
-        .mr-2 { margin-right: 0.5rem; }
-        .mb-1 { margin-bottom: 0.25rem; }
-        .mb-2 { margin-bottom: 0.5rem; }
-        .mb-3 { margin-bottom: 0.75rem; }
-        .mb-4 { margin-bottom: 1rem; }
-        .mb-6 { margin-bottom: 1.5rem; }
-        .mb-8 { margin-bottom: 2rem; }
-        .mb-12 { margin-bottom: 3rem; }
-        .mb-16 { margin-bottom: 4rem; }
-        .mb-20 { margin-bottom: 5rem; }
-        .mb-24 { margin-bottom: 6rem; }
-        .p-4 { padding: 1rem; }
-        .p-5 { padding: 1.25rem; }
-        .p-6 { padding: 1.5rem; }
-        .p-7 { padding: 1.75rem; }
-        .p-8 { padding: 2rem; }
-        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
-        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-        .px-4 { padding-left: 1rem; padding-right: 1rem; }
-        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
-        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
-        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
-        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
-        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
-        .py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
-        .pt-8 { padding-top: 2rem; }
-        .pt-16 { padding-top: 4rem; }
-        .pb-4 { padding-bottom: 1rem; }
-        .pb-8 { padding-bottom: 2rem; }
-
-        /* Overflow & Media */
-        .overflow-hidden { overflow: hidden; }
-        .overflow-x-auto { overflow-x: auto; }
-        .overflow-x-hidden { overflow-x: hidden; }
-        .object-cover { object-fit: cover; }
-
-        /* Typography */
-        .text-xs { font-size: 0.75rem; line-height: 1rem; }
-        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-        .text-base { font-size: 1rem; line-height: 1.5rem; }
-        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
-        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
-        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
-        .font-medium { font-weight: 500; }
-        .font-semibold { font-weight: 600; }
-        .font-bold { font-weight: 700; }
-        .font-extrabold { font-weight: 800; }
-        .leading-relaxed { line-height: 1.625; }
-        .tracking-tight { letter-spacing: -0.025em; }
-        .tracking-wider { letter-spacing: 0.05em; }
-        .uppercase { text-transform: uppercase; }
-        .text-left { text-align: left; }
-        .text-center { text-align: center; }
-        .text-right { text-align: right; }
-
-        /* Text Colors */
-        .text-white { color: #ffffff; }
-        .text-transparent { color: transparent; }
-        .text-gray-200 { color: #e5e7eb; }
-        .text-gray-300 { color: #d1d5db; }
-        .text-gray-400 { color: #9ca3af; }
-        .text-gray-500 { color: #6b7280; }
-        .text-brand-cyan { color: #00f2fe; }
-        .text-brand-cyan\/30 { color: rgba(0, 242, 254, 0.3); }
-        .text-brand-blue { color: #4facfe; }
-        .text-brand-blue\/30 { color: rgba(79, 172, 254, 0.3); }
-        .text-cyan-100 { color: #cffafe; }
-        .text-cyan-300 { color: #67e8f9; }
-        .text-blue-300 { color: #93c5fd; }
-        .text-orange-300 { color: #fdba74; }
-        .text-orange-400 { color: #fb923c; }
-        .text-yellow-300 { color: #fde047; }
-        .text-yellow-400 { color: #facc15; }
-        .text-red-300 { color: #fca5a5; }
-        .text-red-400 { color: #f87171; }
-        .text-emerald-300 { color: #6ee7b7; }
-        .text-emerald-400 { color: #34d399; }
-
-        /* Gradient Text */
-        .bg-gradient-to-r { background-image: linear-gradient(to right, #00f2fe, #4facfe); }
-        .from-brand-cyan { --tw-gradient-from: #00f2fe; }
-        .to-brand-blue { --tw-gradient-to: #4facfe; }
-        .bg-clip-text { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-
-        /* Background Colors */
-        .bg-brand-darker { background-color: #020617; }
-        .bg-brand-dark\/85 { background-color: rgba(15, 23, 42, 0.85); }
-        .bg-brand-cyan\/10 { background-color: rgba(0, 242, 254, 0.1); }
-        .bg-brand-cyan\/20 { background-color: rgba(0, 242, 254, 0.2); }
-        .bg-brand-blue\/20 { background-color: rgba(79, 172, 254, 0.2); }
-        .bg-\[\#090b14\] { background-color: #090b14; }
-        .bg-\[\#1e1e1e\] { background-color: #1e1e1e; }
-        .bg-\[\#2d2d2d\] { background-color: #2d2d2d; }
-        .bg-black { background-color: #000000; }
-        .bg-black\/60 { background-color: rgba(0, 0, 0, 0.6); }
-        .bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
-        .bg-white { background-color: #ffffff; }
-        .bg-white\/40 { background-color: rgba(255, 255, 255, 0.4); }
-        .bg-gray-800 { background-color: #1f2937; }
-        .bg-gray-800\/40 { background-color: rgba(31, 41, 55, 0.4); }
-        .bg-gray-800\/50 { background-color: rgba(31, 41, 55, 0.5); }
-        .bg-gray-900 { background-color: #111827; }
-        .bg-gray-900\/50 { background-color: rgba(17, 24, 39, 0.5); }
-        .bg-gray-900\/60 { background-color: rgba(17, 24, 39, 0.6); }
-        .bg-gray-900\/70 { background-color: rgba(17, 24, 39, 0.7); }
-        .bg-red-500 { background-color: #ef4444; }
-        .bg-yellow-500 { background-color: #eab308; }
-        .bg-green-500 { background-color: #22c55e; }
-        .bg-red-600\/80 { background-color: rgba(220, 38, 38, 0.8); }
-        .bg-red-900\/30 { background-color: rgba(127, 29, 29, 0.3); }
-        .bg-red-950\/20 { background-color: rgba(69, 10, 10, 0.2); }
-        .bg-blue-900\/20 { background-color: rgba(30, 58, 138, 0.2); }
-        .bg-blue-900\/30 { background-color: rgba(30, 58, 138, 0.3); }
-        .bg-blue-950\/20 { background-color: rgba(23, 37, 84, 0.2); }
-        .bg-cyan-900\/30 { background-color: rgba(22, 78, 99, 0.3); }
-        .bg-emerald-950\/20 { background-color: rgba(2, 44, 34, 0.2); }
-
-        /* Borders & Radius */
-        .border { border-width: 1px; }
-        .border-t { border-top-width: 1px; }
-        .border-b { border-bottom-width: 1px; }
-        .border-l-4 { border-left-width: 4px; }
-        .border-transparent { border-color: transparent; }
-        .border-black\/50 { border-color: rgba(0, 0, 0, 0.5); }
-        .border-gray-600\/50 { border-color: rgba(75, 85, 99, 0.5); }
-        .border-gray-700 { border-color: #374151; }
-        .border-gray-700\/50 { border-color: rgba(55, 65, 81, 0.5); }
-        .border-gray-700\/60 { border-color: rgba(55, 65, 81, 0.6); }
-        .border-gray-700\/70 { border-color: rgba(55, 65, 81, 0.7); }
-        .border-gray-800 { border-color: #1f2937; }
-        .border-brand-cyan { border-color: #00f2fe; }
-        .border-brand-cyan\/30 { border-color: rgba(0, 242, 254, 0.3); }
-        .border-brand-cyan\/40 { border-color: rgba(0, 242, 254, 0.4); }
-        .border-blue-800\/50 { border-color: rgba(30, 64, 175, 0.5); }
-        .border-blue-900\/40 { border-color: rgba(30, 58, 138, 0.4); }
-        .border-blue-900\/50 { border-color: rgba(30, 58, 138, 0.5); }
-        .border-cyan-800\/50 { border-color: rgba(21, 94, 117, 0.5); }
-        .border-red-800\/50 { border-color: rgba(153, 27, 27, 0.5); }
-        .border-red-900\/40 { border-color: rgba(127, 29, 29, 0.4); }
-        .border-emerald-900\/40 { border-color: rgba(6, 78, 59, 0.4); }
-        .rounded { border-radius: 0.25rem; }
-        .rounded-md { border-radius: 0.375rem; }
-        .rounded-r-lg { border-top-right-radius: 0.5rem; border-bottom-right-radius: 0.5rem; }
-        .rounded-xl { border-radius: 0.75rem; }
-        .rounded-2xl { border-radius: 1rem; }
-        .rounded-full { border-radius: 9999px; }
-
-        /* Effects & Interactions */
-        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3); }
-        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
-        .shadow-\[0_0_8px_rgba\(255\,255\,255\,0\.8\)\] { box-shadow: 0 0 8px rgba(255, 255, 255, 0.8); }
-        .backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-        .backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-        .opacity-0 { opacity: 0; }
-        .pointer-events-none { pointer-events: none; }
-        .cursor-pointer { cursor: pointer; }
-        .transition-all { transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); }
-        .transition-colors { transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }
-
-        /* Hover & Group Hover */
-        .hover\:text-brand-cyan:hover { color: #00f2fe; }
-        .hover\:text-white:hover { color: #ffffff; }
-        .hover\:bg-gray-700:hover { background-color: #374151; }
-        .hover\:bg-gray-800:hover { background-color: #1f2937; }
-        .hover\:bg-white\/80:hover { background-color: rgba(255, 255, 255, 0.8); }
-        .hover\:bg-brand-cyan\/80:hover { background-color: rgba(0, 242, 254, 0.8); }
-        .group:hover .group-hover\:opacity-100 { opacity: 1; }
-        .group:hover .group-hover\:text-brand-cyan { color: #00f2fe; }
-
-        /* Keep slider arrows visible on touch/mobile devices */
-        @media (hover: none) {
-            .group .opacity-0 { opacity: 0.85; }
-        }
-
-        /* Responsive Breakpoints */
-        @media (min-width: 640px) {
-            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .sm\:flex-row { flex-direction: row; }
-            .sm\:w-auto { width: auto; }
-        }
-        @media (min-width: 768px) {
-            .md\:flex { display: flex; }
-            .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .md\:text-base { font-size: 1rem; line-height: 1.5rem; }
-            .md\:text-5xl { font-size: 3rem; line-height: 1.15; }
-        }
-        @media (min-width: 1024px) {
-            .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
-            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .lg\:col-span-1 { grid-column: span 1 / span 1; }
-            .lg\:col-span-2 { grid-column: span 2 / span 2; }
-        }
     </style>
 </head>
 <body class="bg-brand-darker text-gray-200 font-sans antialiased overflow-x-hidden">
@@ -395,9 +80,15 @@ Command output:
                 <a href="#retrospective" class="text-sm font-medium hover:text-brand-cyan transition-colors">회고</a>
                 <a href="#contact" class="text-sm font-medium hover:text-brand-cyan transition-colors">연락처</a>
             </nav>
-            <a href="https://github.com/dkgkzm-ui/rabite" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-brand-cyan transition-colors text-xl" title="GitHub 저장소 바로가기">
-                <i class="fa-brands fa-github"></i>
-            </a>
+            <div class="flex items-center gap-4">
+                <a href="./Build/WebGL/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-brand-cyan to-brand-blue text-brand-darker font-bold text-sm hover:opacity-90 transition-opacity shadow-md">
+                    <i class="fa-solid fa-play"></i>
+                    <span>WebGL 플레이</span>
+                </a>
+                <a href="https://github.com/dkgkzm-ui/rabite" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-brand-cyan transition-colors text-xl" title="GitHub 저장소 바로가기">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+            </div>
         </div>
     </header>
 
@@ -415,9 +106,19 @@ Command output:
             <p class="text-xl text-white font-semibold mb-2">
                 Project: 캐릭터 타워 디펜스 (2D Tower Defense)
             </p>
-            <p class="text-base text-gray-400 max-w-2xl mx-auto">
+            <p class="text-base text-gray-400 max-w-2xl mx-auto mb-7">
                 캐릭터 타워를 소환해 적을 막고 모은 골드로 캐릭터를 진화시켜 다양한 타워로 클리어하는 재미를 선사하는 타워 디펜스 게임
             </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="./Build/WebGL/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-brand-cyan to-brand-blue text-brand-darker font-bold text-base hover:opacity-90 transition-all shadow-lg shadow-brand-cyan/20">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>웹에서 바로 플레이 (WebGL)</span>
+                </a>
+                <a href="https://github.com/dkgkzm-ui/rabite" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-semibold text-base border border-gray-700 transition-colors">
+                    <i class="fa-brands fa-github"></i>
+                    <span>GitHub 저장소</span>
+                </a>
+            </div>
         </section>
 
         <!-- Image & Video Slider (1~4번 스크린샷·영상 유지) -->
@@ -447,7 +148,7 @@ Command output:
                     </div>
                     <!-- Slide 4: Gameplay Video -->
                     <div class="w-full h-full flex-shrink-0 relative bg-black flex items-center justify-center">
-                        <video id="game-video" class="w-full h-full object-cover" controls muted loop playsinline preload="auto">
+                        <video id="game-video" class="w-full h-full object-cover" controls muted loop playsinline>
                             <source src="assets/slide4.mp4" type="video/mp4">
                             브라우저가 HTML5 비디오를 지원하지 않습니다. (assets/slide4.mp4 경로에 플레이 영상을 배치해주세요)
                         </video>
@@ -517,6 +218,14 @@ Command output:
                             </div>
                         </div>
                     </div>
+
+                    <a href="./Build/WebGL/index.html" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-brand-cyan to-brand-blue hover:opacity-90 text-brand-darker p-4 rounded-2xl transition-opacity shadow-lg font-bold">
+                        <i class="fa-solid fa-play text-xl"></i>
+                        <div class="text-left">
+                            <span class="font-bold text-base block">WebGL 웹 빌드 플레이</span>
+                            <span class="text-xs text-brand-darker/80 font-mono">./Build/WebGL/index.html</span>
+                        </div>
+                    </a>
 
                     <a href="https://github.com/dkgkzm-ui/rabite" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-3 bg-gray-800 hover:bg-gray-700 text-white p-4 rounded-2xl border border-gray-700 transition-colors shadow-lg group">
                         <i class="fa-brands fa-github text-2xl group-hover:text-brand-cyan text-gray-300 transition-colors"></i>
@@ -966,12 +675,9 @@ Command output:
                 <div class="lg:col-span-2 bg-gray-800/50 p-7 rounded-2xl border border-gray-700/50 space-y-4">
                     <h3 class="text-lg font-bold text-white">프로젝트 회고 - 후기</h3>
                     <p class="text-gray-300 text-sm md:text-base leading-relaxed">
-                        프로젝트 개발을 하면서 이런저런 고난이 많았지만 제일 힘들었던 부분은 게임에 필요한 Asset과 Animation에 쓸 모션을 확보하기 위해 AI의 도움을 빌려 Asset을 뽑아내려고 했으나 결과물이 마음에 들지 않아 여러 번 시도하여 반복하는 것이 제일 힘들었습니다. Asset이나 모션 제작 등 부족한 부분은 입사해 추가로 배우며 채워가고 싶습니다.
+                        프로젝트 개발을 하면서 이런저런 고난이 많았지만 제일 힘들었던 부분은 게임에 필요한 Asset과 Animation에 쓸 모션을 확보하기 위해 AI의 도움을 빌려 Asset을 뽑아내려고 했으나 결과물이 마음에 들지 않아 여러 번 시도하여 반복하는 것이 제일 힘들었습니다.<br><br>
+                        모바일 야구게임 프로야구9처럼 간단하게 남녀노소 즐길 수 있는 좋은 게임을 만들고 싶은데 그러지 못해 아쉽습니다. Asset이나 모션 프로그래밍 제작 등 부족한 부분은 입사해 추가로 배우며 채워가고 싶습니다.
                     </p>
-                    <blockquote class="p-4 bg-brand-cyan/10 border-l-4 border-brand-cyan rounded-r-lg text-sm text-cyan-100">
-                        <strong class="block text-brand-cyan text-xs uppercase tracking-wider mb-1">Architectural Takeaway</strong>
-                        "초기 설계 단계에서의 철저한 모듈화와 디자인 패턴 적용이 장기적인 유지보수 비용을 획기적으로 절감합니다."
-                    </blockquote>
                 </div>
 
                 <div class="bg-gray-800/50 p-7 rounded-2xl border border-gray-700/50 flex flex-col justify-between">
@@ -1004,10 +710,15 @@ Command output:
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
                 <h2 class="text-3xl font-bold text-white mb-3">PARK JI SEUNG</h2>
-                <p class="text-gray-400 mb-8 max-w-xl mx-auto leading-relaxed">
+                <p class="text-gray-400 mb-6 max-w-2xl mx-auto leading-relaxed">
                     작은 기능 하나도 이유를 고민하며 완성해 나가는 즐거움을 이번 프로젝트로 느꼈습니다.<br>
-                    유저에게 재미를 선사하기 위해 끝까지 고민하는 프로그래머가 되겠습니다.
+                    유저에게 재미를 선사하기 위해 끝까지 고민하는 프로그래머가 되겠습니다.<br>
+                    프로야구 9처럼 어디서나 간단히 즐길 수 있는 좋은 게임을 만들어 보고 싶습니다.
                 </p>
+                <div class="max-w-lg mx-auto mb-8 p-5 rounded-xl bg-gray-800/60 border border-gray-700 border-l-4 border-l-brand-blue text-center">
+                    <div class="text-xl font-bold text-brand-cyan mb-1">“플레이어스”</div>
+                    <p class="text-sm text-gray-300">와 함께 좋은 게임을 만들어가고 싶습니다.</p>
+                </div>
                 
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
                     <!-- Email -->
